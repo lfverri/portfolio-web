@@ -16,20 +16,23 @@ Abra `http://localhost:3000`. Sem as credenciais do Resend, o site e o formulár
 
 ## Subir para um repositório Git
 
-Depois de criar um repositório vazio no GitHub, GitLab ou serviço equivalente, execute na pasta do projeto:
+O ZIP de distribuição não inclui a pasta `.git`. Depois de extrair e criar um repositório vazio no GitHub, GitLab ou serviço equivalente, execute na pasta do projeto:
 
 ```bash
+git init -b main
 git add -A
 git commit -m "feat: portfolio v2"
 git remote add origin https://github.com/SEU_USUARIO/SEU_REPOSITORIO.git
 git push -u origin main
 ```
 
-Esta cópia já pode ser inicializada na branch `main`. Não adicione `.env.local` ao Git. O `.gitignore` mantém os arquivos `.env*` fora do commit, com exceção deste `.env.example` sem segredos.
+Não adicione `.env.local` ao Git. O `.gitignore` já mantém os arquivos `.env*` fora do commit, com exceção deste `.env.example` sem segredos.
 
 ## Configurar envio de email
 
-O formulário faz `POST /api/contact` e envia a mensagem pelo Resend. Preencha `.env.local`:
+O formulário faz `POST /api/contact` e envia a mensagem pelo Resend. Para testar localmente antes de comprar/verificar um domínio, copie `.env.example` para `.env.local`, troque `RESEND_API_KEY` pela sua chave e confirme que `CONTACT_TO_EMAIL` é o email usado na sua conta Resend. O remetente de teste `onboarding@resend.dev` só pode entregar para esse endereço.
+
+Para produção, verifique seu domínio no Resend e substitua `CONTACT_FROM_EMAIL` por um remetente desse domínio, por exemplo:
 
 ```dotenv
 RESEND_API_KEY=re_sua_chave
@@ -37,7 +40,7 @@ CONTACT_FROM_EMAIL="Lucas Verri <portfolio@send.seudominio.com>"
 CONTACT_TO_EMAIL=lucasf.verri@gmail.com
 ```
 
-Crie uma API key no Resend e verifique um domínio de envio. Recomenda-se usar um subdomínio, como `send.seudominio.com`, para o remetente. Mantenha a chave apenas em `.env.local` no desenvolvimento e nas variáveis secretas do provedor de hospedagem em produção.
+Recomenda-se usar um subdomínio, como `send.seudominio.com`, para o remetente. Mantenha a chave apenas em `.env.local` no desenvolvimento e nas variáveis secretas do provedor de hospedagem em produção.
 
 Referências: [integração Resend com Next.js](https://resend.com/docs/send-with-nextjs) · [domínios verificados no Resend](https://resend.com/docs/dashboard/domains/introduction).
 
@@ -45,7 +48,7 @@ Referências: [integração Resend com Next.js](https://resend.com/docs/send-wit
 
 Como agora existe uma rota de servidor, este projeto não deve ser publicado como exportação estática. Use uma hospedagem com runtime Next.js (por exemplo, Vercel ou servidor Node.js) e cadastre nela as mesmas três variáveis de ambiente. Configure os registros DNS exigidos pelo host e pelo Resend depois de escolher e comprar o domínio.
 
-`npm run build` gera a aplicação de produção. `npm run start` pode ser adicionado conforme o provedor escolhido; hoje o foco é desenvolvimento local e deploy pelo runtime Next.js.
+`npm run build` gera a aplicação de produção. Depois, `npm run start` inicia o servidor local de produção.
 
 ## Mapa de conteúdo antes de publicar
 
