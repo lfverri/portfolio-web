@@ -214,7 +214,6 @@ export default function Home() {
             description="Linguagens, frameworks, plataforma, dados e práticas técnicas presentes no material de referência."
           />
           <StackExplorer />
-            // <p className="contentNote"><span>*</span> A lista expandida veio do material de referência e será revisada antes da publicação.</p>
         </section>
 
         <section className="experienceSection sectionBand" id="experiencia">
@@ -306,7 +305,7 @@ export default function Home() {
               <p className="contactDescription">Aberto a conversas sobre engenharia de software, sistemas distribuídos, mensageria e cloud-native.</p>
               <div className="contactMethods">
                 <a href="mailto:lucasf.verri@gmail.com" className="contactMethod"><Icon name="mail" /><span><small>EMAIL</small><strong>lucasf.verri@gmail.com</strong></span></a>
-                <a href="https://wa.me/5531993434242" target="_blank" rel="noreferrer" className="contactMethod"><Icon name="phone" /><span><small>WHATSAPP</small><strong>+55 (31) 99343-4242</strong></span></a>
+                <a href="https://wa.me/553199387714" target="_blank" rel="noreferrer" className="contactMethod"><Icon name="phone" /><span><small>WHATSAPP</small><strong>+55 (31) 99387-7114</strong></span></a>
                 <a href="https://www.linkedin.com/in/lucasverri/" target="_blank" rel="noreferrer" className="contactMethod"><Icon name="linkedin" /><span><small>LINKEDIN</small><strong>linkedin.com/in/lucasverri</strong></span></a>
               </div>
               <div className="contactFormHeading"><span><b>$</b> POST /api/contact</span><small>mensagem direta para o email de contato</small></div>
