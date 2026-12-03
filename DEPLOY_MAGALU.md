@@ -69,9 +69,9 @@ Usar um subdomínio próprio separa o envio do domínio principal. A variável C
 Com o DNS propagado e as três variáveis do Resend preenchidas, execute na raiz do repositório:
 
 ~~~bash
-docker compose up -d --build
-docker compose ps
-docker compose logs -f caddy
+sudo docker compose up -d --build
+sudo docker compose ps
+sudo docker compose logs -f caddy
 ~~~
 
 O Caddy publica lucasverri.dev em HTTPS, redireciona www.lucasverri.dev para o domínio principal e renova os certificados. O Compose mantém os dados de certificados em volumes persistentes.
@@ -82,13 +82,13 @@ Para publicar uma atualização depois do primeiro deploy:
 
 ~~~bash
 git pull
-docker compose up -d --build
+sudo docker compose up -d --build
 ~~~
 
 Para consultar os registros da aplicação:
 
 ~~~bash
-docker compose logs --tail=100 app
+sudo docker compose logs --tail=100 app
 ~~~
 
 ## Referências

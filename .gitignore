@@ -9,5 +9,6 @@ yarn-debug.log*
 pnpm-debug.log*
 .env*
 !.env.example
+!.env.production.example
 portfolio-nextjs-v1.zip
 portfolio-nextjs-v2.zip
