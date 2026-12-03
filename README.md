@@ -30,23 +30,23 @@ Não adicione `.env.local` ao Git. O `.gitignore` já mantém os arquivos `.env*
 
 ## Configurar envio de email
 
-O formulário faz `POST /api/contact` e envia a mensagem pelo Resend. Para testar localmente antes de comprar/verificar um domínio, copie `.env.example` para `.env.local`, troque `RESEND_API_KEY` pela sua chave e confirme que `CONTACT_TO_EMAIL` é o email usado na sua conta Resend. O remetente de teste `onboarding@resend.dev` só pode entregar para esse endereço.
+O formulário faz `POST /api/contact` e envia a mensagem pelo Resend. Para testar localmente antes de verificar um domínio, copie `.env.example` para `.env.local`, troque `RESEND_API_KEY` pela sua chave e confirme que `CONTACT_TO_EMAIL` é o email usado na sua conta Resend. O remetente de teste `onboarding@resend.dev` só pode entregar para esse endereço.
 
-Para produção, verifique seu domínio no Resend e substitua `CONTACT_FROM_EMAIL` por um remetente desse domínio, por exemplo:
+Para produção, adicione e verifique o subdomínio `send.lucasverri.dev` no Resend e use um remetente desse subdomínio:
 
 ```dotenv
 RESEND_API_KEY=re_sua_chave
-CONTACT_FROM_EMAIL="Lucas Verri <portfolio@send.seudominio.com>"
+CONTACT_FROM_EMAIL="Lucas Verri <portfolio@send.lucasverri.dev>"
 CONTACT_TO_EMAIL=lucasf.verri@gmail.com
 ```
 
-Recomenda-se usar um subdomínio, como `send.seudominio.com`, para o remetente. Mantenha a chave apenas em `.env.local` no desenvolvimento e nas variáveis secretas do provedor de hospedagem em produção.
+Mantenha a chave apenas em `.env.local` no desenvolvimento e em `.env.production` no servidor. Nunca envie esses arquivos ao Git.
 
 Referências: [integração Resend com Next.js](https://resend.com/docs/send-with-nextjs) · [domínios verificados no Resend](https://resend.com/docs/dashboard/domains/introduction).
 
 ## Hospedagem
 
-Como agora existe uma rota de servidor, este projeto não deve ser publicado como exportação estática. Use uma hospedagem com runtime Next.js (por exemplo, Vercel ou servidor Node.js) e cadastre nela as mesmas três variáveis de ambiente. Configure os registros DNS exigidos pelo host e pelo Resend depois de escolher e comprar o domínio.
+Como existe uma rota de servidor, este projeto precisa de um runtime Next.js e não pode ser publicado como exportação estática simples. Para a Magalu Cloud, preparei uma VM Linux com Docker Compose e Caddy. O domínio `lucasverri.dev` aponta para o IPv4 reservado da VM; o Caddy configura HTTPS automaticamente. Siga [DEPLOY_MAGALU.md](DEPLOY_MAGALU.md) para criar a VM, configurar o DNS na GoDaddy e ligar o Resend.
 
 `npm run build` gera a aplicação de produção. Depois, `npm run start` inicia o servidor local de produção.
 
@@ -56,7 +56,7 @@ Como agora existe uma rota de servidor, este projeto não deve ser publicado com
 - A stack expandida e os detalhes profissionais vieram do material fornecido e precisam de uma última conferência de precisão.
 - Não foi fornecido um arquivo de currículo; por isso não há link de download funcional no cabeçalho.
 - Também não vieram estudos de caso ou resultados quantificados de projetos. A seção de impacto descreve áreas de atuação, sem atribuir métricas ou resultados não confirmados.
-- Para o email realmente funcionar em produção ainda faltam uma conta/API key do Resend, um domínio verificado para o remetente e a hospedagem com suporte a rotas Next.js.
+- Para o email funcionar em produção, falta verificar `send.lucasverri.dev` no Resend e cadastrar as variáveis de ambiente na VM MGC.
 - O formulário tem validação e campo honeypot simples. Proteção com limite de requisições persistente pode ser acrescentada ao escolher o host.
 
 Revise dados de carreira, formação, tecnologias, email, telefone e links sociais antes de publicar.

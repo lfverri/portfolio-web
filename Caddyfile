@@ -1,0 +1,8 @@
+lucasverri.dev {
+	encode gzip
+	reverse_proxy app:3000
+}
+
+www.lucasverri.dev {
+	redir https://lucasverri.dev{uri} permanent
+}
