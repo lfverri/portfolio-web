@@ -21,6 +21,7 @@ jobs:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
           DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_SSH_PASSPHRASE: ${{ secrets.DEPLOY_SSH_PASSPHRASE }}
           DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
         run: |
           set -euo pipefail
@@ -29,6 +30,18 @@ jobs:
           chmod 600 "$HOME/.ssh/portfolio_deploy"
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
           chmod 600 "$HOME/.ssh/known_hosts"
+          eval "$(ssh-agent -s)"
+          cat > "$HOME/.ssh/askpass" <<'ASKPASS'
+          #!/bin/sh
+          printf '%s\n' "$DEPLOY_SSH_PASSPHRASE"
+          ASKPASS
+          chmod 700 "$HOME/.ssh/askpass"
+          SSH_ASKPASS="$HOME/.ssh/askpass" \
+          SSH_ASKPASS_REQUIRE=force \
+          DISPLAY=:0 \
+            ssh-add "$HOME/.ssh/portfolio_deploy" </dev/null
+          rm -f "$HOME/.ssh/askpass"
+          unset DEPLOY_SSH_PASSPHRASE
           ssh -i "$HOME/.ssh/portfolio_deploy" \
             -o BatchMode=yes \
             -o StrictHostKeyChecking=yes \
