@@ -190,8 +190,6 @@ h1, h2, h3, p { text-wrap: pretty; }
 .stackItemCopy strong { color: #d9e0dc; font-size: 10px; font-weight: 500; line-height: 1.4; }
 .stackItemCopy small { color: #9eaba4; font-size: 8px; line-height: 1.4; }
 .stackItemBadge { flex: 0 0 auto; max-width: 78px; overflow: hidden; padding-top: 2px; color: #77847d; font: 400 7px/1.4 var(--font-mono); text-align: right; text-overflow: ellipsis; white-space: nowrap; }
-.contentNote { margin: 13px 0 0; color: #87938d; font-size: 11px; }
-.contentNote span { color: var(--green); }
 .stackPanelHeading svg { width: 19px; height: 19px; color: var(--green); }
 .stackPanel:nth-child(2) .stackPanelHeading svg { color: var(--cyan); }
 .stackPanel:nth-child(3) .stackPanelHeading svg { color: var(--blue); }
@@ -199,8 +197,6 @@ h1, h2, h3, p { text-wrap: pretty; }
 .panelPrompt { margin-left: auto; color: var(--green); font: 600 14px/1 var(--font-mono); }
 .stackTags { display: flex; flex-wrap: wrap; gap: 8px; }
 .stackTags span { padding: 7px 9px; border: 1px solid rgba(255,255,255,.045); border-radius: 6px; background: rgba(12, 16, 24, .65); color: #c4cec8; font-size: 12px; }
-.contentNote { margin: 16px 0 0; color: var(--quiet); font-size: 11px; }
-.contentNote span { color: var(--green); }
 
 .experienceSection { padding-block: 78px 82px; }
 .timeline { display: grid; gap: 17px; }
