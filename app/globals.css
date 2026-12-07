@@ -251,8 +251,6 @@ h1, h2, h3, p { text-wrap: pretty; }
 .contactContent { padding: 27px 30px 28px; }
 .contactCommand { margin: 0 0 13px; color: #b9c3bd; font: 400 11px/1.5 var(--font-mono); }
 .contactCommand span { color: var(--green); font-weight: 500; }
-.contactContent h2 { max-width: 780px; margin: 0; font-size: clamp(23px, 3vw, 31px); font-weight: 650; letter-spacing: -.035em; line-height: 1.28; }
-.contactDescription { margin: 8px 0 20px; color: #b2beb7; font-size: 14px; }
 .contactMethods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .contactMethod { min-width: 0; display: flex; align-items: center; gap: 11px; padding: 12px; border-radius: 7px; background: rgba(12, 16, 24, .58); transition: background .18s ease; }
 .contactMethod:hover { background: rgba(12, 16, 24, .9); }
@@ -385,7 +383,6 @@ h1, h2, h3, p { text-wrap: pretty; }
   .contactStatus { font-size: 7px; }
   .contactContent { padding: 20px 14px 15px; }
   .contactCommand { font-size: 9px; }
-  .contactDescription { font-size: 13px; }
   .contactMethod { padding: 11px; }
   .contactFormHeading { align-items: flex-start; flex-direction: column; gap: 2px; }
   .contactFormFields { grid-template-columns: 1fr; }
